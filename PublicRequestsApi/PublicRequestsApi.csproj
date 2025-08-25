@@ -6,6 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <InvariantGlobalization>false</InvariantGlobalization>
     <PublishAot>false</PublishAot>
+	  <UseAppHost>false</UseAppHost>
+	  <!-- הוספתי את זה -->
+
   </PropertyGroup>
 
   <ItemGroup>

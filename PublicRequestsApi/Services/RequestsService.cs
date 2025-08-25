@@ -26,7 +26,6 @@ namespace PublicRequestsApi.Services
                 Content = dto.Content,
                 CreatedAt = DateTime.UtcNow 
             };
-
            return await _repository.AddRequest(request);
         }
 
