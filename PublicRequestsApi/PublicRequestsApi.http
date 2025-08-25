@@ -1,0 +1,11 @@
+@PublicRequestsApi_HostAddress = http://localhost:5223
+
+GET {{PublicRequestsApi_HostAddress}}/todos/
+Accept: application/json
+
+###
+
+GET {{PublicRequestsApi_HostAddress}}/todos/1
+Accept: application/json
+
+###
