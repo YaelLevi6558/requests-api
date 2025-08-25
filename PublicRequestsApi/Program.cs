@@ -7,30 +7,24 @@ using PublicRequestsApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// -------------------- DbContext --------------------
 builder.Services.AddDbContext<RequestsDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Connection"))
 );
 
-// -------------------- Dependency Injection --------------------
-// Repositories
-//builder.Services.AddScoped<IRequestsRepository, RequestsRepository>();
 
-// Services
-//builder.Services.AddScoped<IRequestsService, RequestsService>();
 builder.Services.AddScoped<IRequestsRepository, RequestsRepository>();
 builder.Services.AddScoped<IRequestsService, RequestsService>();
 
-// -------------------- Controllers & JSON --------------------
+
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
-        // אם יש reference cycles
+      
         options.JsonSerializerOptions.ReferenceHandler =
             System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
     });
 
-// -------------------- Swagger --------------------
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -47,21 +41,10 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// -------------------- CORS --------------------
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowAngularApp", policy =>
-    {
-        policy.WithOrigins("http://localhost:4200")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
-});
 
-// -------------------- Build App --------------------
+
 var app = builder.Build();
 
-// -------------------- Middleware --------------------
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
