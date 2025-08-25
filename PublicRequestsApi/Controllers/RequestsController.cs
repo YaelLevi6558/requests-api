@@ -17,9 +17,8 @@ namespace PublicRequestsApi.Controllers
         {
             _service = service;
         }
-
-        [HttpGet("getRequest")]
-        public async Task<ActionResult<List<Dto.RequestDTO>>> GetAllRequests()
+        [HttpGet]
+        public async Task<ActionResult<List<RequestDTO>>> GetAllRequests()
         {
             try
             {
@@ -28,11 +27,11 @@ namespace PublicRequestsApi.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest($"Error occurred while adding request: {ex.Message}");
+                return BadRequest($"Error occurred while getting requests: {ex.Message}");
             }
         }
 
-        [HttpPost("addRequest")]
+        [HttpPost]
         public async Task<IActionResult> AddRequest([FromBody] RequestCreateDTO dto)
         {
             try
